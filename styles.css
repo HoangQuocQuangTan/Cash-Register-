@@ -1,0 +1,139 @@
+/* === 1. CẤU HÌNH CHUNG CHO TOÀN TRANG === */
+body {
+  /* Đặt màu nền xanh dương nhạt cho toàn bộ trang */
+  background-color: #cae8ff;
+
+  /* Sử dụng Flexbox để sắp xếp và căn chỉnh nội dung */
+  display: flex; /* Kích hoạt Flexbox */
+  flex-direction: column; /* Sắp xếp các mục con theo chiều dọc (từ trên xuống) */
+  align-items: center; /* Căn giữa các mục con theo chiều ngang */
+  justify-content: flex-start; /* Căn các mục con từ điểm bắt đầu của trục dọc (phía trên) */
+
+  padding-top: 50px; /* Tạo khoảng đệm 50px ở phía trên cùng của body */
+  height: 100vh; /* Đặt chiều cao của body bằng 100% chiều cao của khung nhìn (viewport) */
+  margin: 0; /* Xóa bỏ margin mặc định của trình duyệt */
+  font-family: "Arial", sans-serif; /* Đặt phông chữ mặc định là Arial, dễ đọc */
+}
+
+/* === 2. TRANG TRÍ CÁC PHẦN TỬ GIAO DIỆN === */
+
+/* Tiêu đề chính của trang */
+h1 {
+  color: #2c3e50; /* Màu chữ xám đậm */
+  margin-bottom: 20px; /* Khoảng cách 20px với phần tử bên dưới */
+}
+
+/* Dòng chữ hiển thị giá của sản phẩm */
+#price-screen {
+  font-size: 20px; /* Kích thước chữ to hơn một chút */
+  color: #34495e; /* Màu chữ xám đậm hơn */
+  margin-bottom: 15px; /* Khoảng cách với ô nhập tiền bên dưới */
+  font-weight: bold; /* In đậm cho dễ nhìn */
+}
+
+/* Ô nhập số tiền khách đưa */
+#cash {
+  padding: 10px; /* Khoảng đệm bên trong ô input */
+  font-size: 16px; /* Cỡ chữ của văn bản nhập vào */
+  border: 2px solid #2980b9; /* Viền xanh dương đậm, dày 2px */
+  border-radius: 5px; /* Bo tròn các góc */
+  width: 200px; /* Độ rộng cố định */
+  text-align: center; /* Căn giữa văn bản nhập vào */
+  margin-bottom: 15px; /* Khoảng cách với nút bấm bên dưới */
+}
+
+/* Nút "Purchase" */
+#purchase-btn {
+  padding: 10px 20px; /* Khoảng đệm bên trong nút (dọc và ngang) */
+  font-size: 16px; /* Cỡ chữ */
+  background-color: #2980b9; /* Màu nền xanh dương đậm */
+  color: white; /* Màu chữ trắng */
+  border: none; /* Bỏ viền mặc định */
+  border-radius: 5px; /* Bo tròn các góc */
+  cursor: pointer; /* Đổi con trỏ chuột thành hình bàn tay khi di chuột qua */
+  transition: background-color 0.3s; /* Hiệu ứng chuyển màu nền mượt mà trong 0.3 giây */
+}
+
+/* Hiệu ứng khi di chuột qua nút "Purchase" */
+#purchase-btn:hover {
+  background-color: #1c5980; /* Đổi màu nền thành xanh dương tối hơn */
+}
+
+/* Khu vực hiển thị kết quả tiền thối */
+#change-due {
+  margin-top: 20px; /* Khoảng cách với các phần tử bên trên */
+  margin-bottom: 20px; /* Khoảng cách với các phần tử bên dưới */
+  font-size: 18px; /* Cỡ chữ */
+  font-weight: bold; /* In đậm chữ */
+  color: #333; /* Màu chữ đen nhạt */
+
+  /* Tạo một "card" để hiển thị kết quả */
+  background-color: white; /* Nền trắng để nổi bật */
+  padding: 15px; /* Khoảng đệm bên trong */
+  border-radius: 8px; /* Bo tròn các góc nhiều hơn */
+  min-width: 250px; /* Chiều rộng tối thiểu */
+  text-align: center; /* Căn giữa nội dung */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ để tạo chiều sâu */
+  display: none; /* Mặc định ẩn đi, chỉ hiện khi có kết quả */
+}
+
+/* Khu vực hiển thị số tiền có trong ngăn kéo (Cash in Drawer) */
+#cid-display {
+  margin-top: 20px; /* Khoảng cách với phần tử bên trên */
+  background-color: #ecf0f1; /* Nền màu xám rất nhạt */
+  padding: 15px; /* Khoảng đệm bên trong */
+  border-radius: 8px; /* Bo tròn các góc */
+  width: 250px; /* Độ rộng cố định */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ tương tự khu kết quả */
+  text-align: left; /* Căn trái nội dung bên trong để dễ đọc danh sách tiền */
+}
+
+/* Tiêu đề "Cash in Drawer" bên trong khu vực hiển thị */
+#cid-display h3 {
+  text-align: center; /* Căn giữa tiêu đề */
+  margin-top: 0; /* Xóa khoảng cách mặc định phía trên */
+  color: #2c3e50; /* Màu chữ xám đậm */
+  border-bottom: 2px solid #bdc3c7; /* Đường gạch chân màu xám nhạt */
+  padding-bottom: 10px; /* Khoảng cách từ chữ đến đường gạch chân */
+}
+
+/* Mỗi dòng hiển thị mệnh giá tiền (ví dụ: "PENNY: $1.01") */
+#cid-display p {
+  margin: 5px 0; /* Khoảng cách nhỏ giữa các dòng */
+  font-family: "Courier New", Courier, monospace; /* Dùng font chữ đơn cách (monospace) giống máy tính tiền */
+  display: flex; /* Sử dụng Flexbox để căn chỉnh tên và số tiền */
+  justify-content: space-between; /* Đẩy tên mệnh giá sang trái và số tiền sang phải */
+  font-weight: bold; /* In đậm */
+  color: #555; /* Màu chữ xám */
+}
+
+/* === 3. RESPONSIVE DESIGN (THIẾT KẾ TƯƠNG THÍCH) === */
+
+/* Áp dụng các style này cho màn hình có chiều rộng tối đa là 426px (điện thoại) */
+@media (max-width: 426px) {
+  /* Giảm khoảng đệm trên cùng của body để tiết kiệm không gian trên màn hình nhỏ */
+  body {
+    padding-top: 25px;
+  }
+
+  /* Giảm kích thước tiêu đề và căn giữa để vừa vặn hơn */
+  h1 {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+
+  /* Đặt chiều rộng linh hoạt cho các thành phần chính để chúng co giãn theo màn hình */
+  #cash,
+  #change-due,
+  #cid-display {
+    width: 90%; /* Chiếm 90% chiều rộng của màn hình */
+    box-sizing: border-box; /* Đảm bảo padding và border không làm tăng kích thước tổng thể */
+    min-width: 0; /* Ghi đè min-width đã đặt trước đó để phần tử có thể co lại */
+  }
+
+  /* Nút bấm cũng cần có chiều rộng linh hoạt để đồng bộ với các thành phần khác */
+  #purchase-btn {
+    width: 90%;
+    box-sizing: border-box;
+  }
+}
